@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DarkStarzz – First Official Drop</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#030611;
+    font-family:'Montserrat',sans-serif;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* HERO SECTION */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    position:relative;
+    background:radial-gradient(circle at center, rgba(0,170,255,0.08), transparent 70%);
+}
+
+/* Moving light effect */
+.hero::before{
+    content:'';
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:linear-gradient(120deg,transparent,rgba(0,200,255,0.08),transparent);
+    animation:moveLight 8s linear infinite;
+}
+
+@keyframes moveLight{
+    0%{transform:translateX(-50%) rotate(0deg);}
+    100%{transform:translateX(50%) rotate(360deg);}
+}
+
+h1{
+    font-family:'Orbitron',sans-serif;
+    font-size:70px;
+    letter-spacing:6px;
+    color:#00ccff;
+    text-shadow:0 0 25px #00ccff;
+}
+
+.subtitle{
+    font-size:18px;
+    letter-spacing:4px;
+    margin-bottom:20px;
+    opacity:0.8;
+}
+
+.drop-info{
+    background:rgba(255,255,255,0.04);
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter:blur(15px);
+    box-shadow:0 0 40px rgba(0,200,255,0.15);
+    max-width:600px;
+}
+
+.limited{
+    color:#00ccff;
+    font-weight:600;
+    margin-top:10px;
+    text-shadow:0 0 10px #00ccff;
+}
+
+.timer{
+    font-size:28px;
+    margin:20px 0;
+    color:#00ccff;
+}
+
+.button{
+    padding:15px 40px;
+    border-radius:50px;
+    background:#00ccff;
+    border:none;
+    color:black;
+    font-weight:bold;
+    font-size:16px;
+    cursor:pointer;
+    margin:10px;
+    transition:0.3s;
+}
+
+.button:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 30px #00ccff;
+}
+
+/* PRODUCTS */
+.products{
+    padding:80px 20px;
+    text-align:center;
+    background:#050a1a;
+}
+
+.products h2{
+    font-family:'Orbitron',sans-serif;
+    font-size:40px;
+    color:#00ccff;
+    margin-bottom:40px;
+}
+
+.product-grid{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:40px;
+}
+
+.product-card{
+    background:rgba(255,255,255,0.03);
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0 0 30px rgba(0,200,255,0.08);
+    transition:0.3s;
+}
+
+.product-card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 40px rgba(0,200,255,0.2);
+}
+
+.product-card img{
+    width:250px;
+    border-radius:10px;
+}
+
+.footer{
+    padding:30px;
+    text-align:center;
+    font-size:13px;
+    opacity:0.5;
+}
+</style>
+</head>
+
+<body>
+
+<section class="hero">
+    <h1>DARKSTARZZ</h1>
+    <div class="subtitle">FIRST OFFICIAL DROP</div>
+
+    <div class="drop-info">
+        <p>Limited alien beam collection.</p>
+        <div class="limited">PREORDER ONLY – LIMITED STOCK</div>
+        <div class="timer" id="countdown"></div>
+        <button class="button">PRE-ORDER NOW</button>
+        <button class="button">JOIN WAITLIST</button>
+    </div>
+</section>
+
+<section class="products">
+    <h2>THE DROP</h2>
+    <div class="product-grid">
+
+        <div class="product-card">
+            <img src="tee.jpg">
+            <h3>Alien Beam Tee</h3>
+            <p>299 MAD</p>
+            <button class="button">Pre-Order</button>
+        </div>
+
+        <div class="product-card">
+            <img src="sleeveless.jpg">
+            <h3>Alien Beam Sleeveless</h3>
+            <p>349 MAD</p>
+            <button class="button">Pre-Order</button>
+        </div>
+
+        <div class="product-card">
+            <img src="hoodie.jpg">
+            <h3>Alien Beam Hoodie</h3>
+            <p>599 MAD</p>
+            <button class="button">Pre-Order</button>
+        </div>
+
+    </div>
+</section>
+
+<div class="footer">
+© 2026 DarkStarzz. All Rights Reserved.
+</div>
+
+<script>
+var countDownDate = new Date("March 26, 2026 00:00:00").getTime();
+
+var x = setInterval(function() {
+  var now = new Date().getTime();
+  var distance = countDownDate - now;
+
+  var days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  var hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  var minutes = Math.floor((distance % (1000 * 60)) / (1000 * 60));
+  var seconds = Math.floor((distance % (1000)) / 1000);
+
+  document.getElementById("countdown").innerHTML =
+    days + "d " + hours + "h "
+    + minutes + "m " + seconds + "s ";
+
+  if (distance < 0) {
+    clearInterval(x);
+    document.getElementById("countdown").innerHTML = "DROP IS LIVE";
+  }
+}, 1000);
+</script>
+
+</body>
+</html>
+
